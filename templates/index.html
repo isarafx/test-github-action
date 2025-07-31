@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Workflow List</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Workflow List (click a notification to send)</h1>
+    <div id="workflows">
+        {% for wf in workflows %}
+        <div class="card">
+            <h3>{{ wf.name }}</h3>
+            <div class="notis" id="notis_{{ wf.id }}">
+                {% for n in wf.notis %}
+                <button onclick="sendNoti({{ n.id }})">{{ n.msg[:50]|replace('"', '')|replace("'", '') }}...</button><br>
+                {% endfor %}
+            </div>
+            <button onclick="addNoti('{{ wf.id }}')">New Notification</button>
+        </div>
+        {% endfor %}
+    </div>
+    <p id="msg"></p>
+    <script src="/static/app.js"></script>
+</body>
+</html>
